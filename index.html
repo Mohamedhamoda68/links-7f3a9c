@@ -50,6 +50,23 @@ button{cursor:pointer}
 .chip.on i{color:#bfe4d7}
 .chip.plain{background:var(--brand-soft);border-color:#d5e9df;color:var(--brand-dark)}
 
+/* ===== اختيار المادة ===== */
+.hide{display:none!important}
+.picker{display:grid;gap:11px;margin-top:2px}
+.pick{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:15px 14px;box-shadow:0 3px 12px rgba(20,45,36,.04);transition:transform .12s}
+.pick:active{transform:scale(.996)}
+.pick-ico{width:48px;height:48px;flex:0 0 48px;border-radius:15px;background:linear-gradient(150deg,#e9f5ef,#d9eee5);color:var(--brand-dark);display:grid;place-items:center}
+.pick-ico{font-size:20px;font-weight:800;color:var(--brand-dark);font-family:inherit}
+.pick-t{flex:1;min-width:0}
+.pick-t b{display:block;font-size:17px;font-weight:800;line-height:1.4}
+.pick-t small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.pick-go{color:#9db3a8;font-size:16px;display:inline-flex}
+.secbar{display:flex;align-items:center;gap:10px;margin:0 2px 12px}
+.secbar .back{width:38px;height:38px;flex:0 0 38px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--brand-dark);display:grid;place-items:center;font-size:15px;padding:0}
+.secbar .st{flex:1;min-width:0}
+.secbar h2{margin:0;font-size:17px;font-weight:800}
+.secbar small{display:block;color:var(--muted);font-size:11.5px}
+
 /* ===== أيقونات ===== */
 .ic{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.13em;flex:0 0 auto;display:inline-block}
 .ic .f,.ic.fill{fill:currentColor;stroke:none}
@@ -185,49 +202,57 @@ button{cursor:pointer}
     <div class="mark">م</div>
     <div class="top-t">
       <h1>محمد حموده</h1>
-      <p>أرشيف اللينكات · فيزياء — د.كيرلس</p>
+      <p>أرشيف اللينكات · اختار المادة</p>
     </div>
   </div>
 
-  <section class="hero">
-    <div class="eyebrow">أرشيف اللينكات</div>
-    <h2>كل لينكات الدروس في مكان واحد</h2>
-    <p>مرتّبة بمسارها: مادة › معلم › باب › درس › جزء — دوّر، افتح، أو انسخ اللينك.</p>
-    <div class="hero-stats">
-      <div class="hstat"><b id="s-links">—</b><span>لينك</span></div>
-      <div class="hstat"><b id="s-lessons">—</b><span>درس</span></div>
-      <div class="hstat"><b id="s-kinds">—</b><span>نوع لينك</span></div>
+  <main id="home">
+    <section class="hero">
+      <div class="eyebrow">أرشيف اللينكات</div>
+      <h2>كل لينكات الدروس في مكان واحد</h2>
+      <p>اختار المادة، وهتلاقي اللينكات مرتّبة: معلم › باب › درس › جزء.</p>
+      <div class="hero-stats">
+        <div class="hstat"><b id="h-links">—</b><span>لينك</span></div>
+        <div class="hstat"><b id="h-lessons">—</b><span>درس</span></div>
+        <div class="hstat"><b id="h-subjects">—</b><span>مادة</span></div>
+      </div>
+    </section>
+    <div class="picker" id="picker"></div>
+  </main>
+
+  <main id="section" class="hide">
+    <div class="secbar">
+      <button class="back" id="back" aria-label="رجوع"><svg class="ic" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+      <div class="st"><h2 id="sec-name">—</h2><small id="sec-sub">—</small></div>
     </div>
-  </section>
 
-  <div class="tools">
-    <div class="sbox" id="sbox">
-      <span class="ico"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
-      <input id="q" type="search" placeholder="دوّر باسم الدرس أو الجزء أو الباب…" autocomplete="off">
-      <button class="clr" id="qclr" aria-label="مسح"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="tools">
+      <div class="sbox" id="sbox">
+        <span class="ico"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
+        <input id="q" type="search" placeholder="دوّر باسم الدرس أو الجزء أو الباب…" autocomplete="off">
+        <button class="clr" id="qclr" aria-label="مسح"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="chips" id="chips"></div>
     </div>
-    <div class="chips" id="chips"></div>
-  </div>
 
-  <div class="actions">
-    <button class="btn soft" id="expand"><svg class="ic" viewBox="0 0 24 24"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg><span id="expand-l">قفل الكل</span></button>
-    <button class="btn ghost" id="copyAll"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5V4.5A1.5 1.5 0 0 0 13.5 3H5.5A1.5 1.5 0 0 0 4 4.5v8A1.5 1.5 0 0 0 5.5 14h1"/></svg> نسخ الظاهر</button>
-    <button class="btn ghost" id="csvAll"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v11"/><path d="m7.5 10 4.5 4.5L16.5 10"/><path d="M4 20h16"/></svg> CSV</button>
-  </div>
+    <div class="actions">
+      <button class="btn soft" id="expand"><svg class="ic" viewBox="0 0 24 24"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg><span id="expand-l">قفل الكل</span></button>
+      <button class="btn ghost" id="copyAll"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5V4.5A1.5 1.5 0 0 0 13.5 3H5.5A1.5 1.5 0 0 0 4 4.5v8A1.5 1.5 0 0 0 5.5 14h1"/></svg> نسخ الظاهر</button>
+      <button class="btn ghost" id="csvAll"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v11"/><path d="m7.5 10 4.5 4.5L16.5 10"/><path d="M4 20h16"/></svg> CSV</button>
+    </div>
 
-  <div class="resline"><span id="resline">—</span></div>
-
-  <main id="tree"></main>
-
-  <div class="empty" id="empty"><b>مفيش نتيجة</b>جرّب كلمة تانية أو ارجع لـ«الكل».</div>
+    <div class="resline"><span id="resline">—</span></div>
+    <div id="tree"></div>
+    <div class="empty" id="empty"><b>مفيش نتيجة</b>جرّب كلمة تانية أو ارجع لـ«الكل».</div>
+  </main>
 
   <div class="note">
-    <b>إزاي تستخدمها:</b> دوس على أي جزء يفتح على طول جوه المشغّل في نفس الصفحة، من غير ما تطلع برّه.<br>
-    <b>لو لينك مش فتح:</b> جرّب تكبّر الشاشة من زرار ⛶ فوق، أو انسخ اللينك وافتحه في مشغّل تاني.</div>
+    <b>إزاي تستخدمها:</b> اختار المادة، وبعدين دوس على أي جزء يفتح على طول جوه المشغّل في نفس الصفحة.<br>
+    <b>لو لينك مش فتح:</b> جرّب تكبّر الشاشة من زرار ⛶ فوق، أو انسخ اللينك وافتحه في مشغّل تاني.
+  </div>
 
   <div class="foot">إعداد وتنسيق: <b>محمد حموده</b> · 01227907756</div>
 </div>
-
 <div class="ply" id="ply">
   <div class="ply-card" id="ply-card">
     <div class="ply-top">
@@ -244,30 +269,56 @@ button{cursor:pointer}
 <div class="toast" id="toast"></div>
 <script>
 /* =====================================================================
-   البيانات — كل اللينكات هنا وبس
-   لو عايز تبدّل أو تضيف لينك، عدّل جوه المصفوفة دي ومش هتلمس أي كود تاني.
+   البيانات — كل حاجة هنا وبس
+   كل قسم ليه id و name و sub، وجواه items (اللينكات).
+   تضيف لينك أو قسم جديد؟ عدّل المصفوفة دي بس ومش هتلمس أي كود تاني.
    n = رقم · s = المادة · t = المعلم · c = الباب · l = الدرس · p = الجزء
-   k = النوع ( vm | yt | vmpage | pdf | gd ) · u = اللينك · v = معرّف المشغّل البديل
+   k = النوع ( vm | yt | vmpage | pdf | gd ) · u = اللينك · v = معرّف المشغّل
    ===================================================================== */
-const LINKS = [
-  {"n": 1, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة ( 17 ) : عزم الإزدواج & عزم ثنائى القطب", "p": "مقدمة مقدار و أتجاه ( عزم الإزدواج )", "k": "vm", "u": "https://prx-1560-ant-t.vmpx.online/hls2/04/03097/0o5kito73t0w_n/master.m3u8?t=AaCZp9to1RzAUZfHzRk7qPK5xp_hkOEDOceKO0VxJeM=&s=1797524492&e=43200&v=&srv=box-c-o-l-1&i=0.4&sp=0&asn=36992", "v": "0o5kito73t0w"},
-  {"n": 2, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة ( 17 ) : عزم الإزدواج & عزم ثنائى القطب", "p": "شرح ( عزم ثنائى القطب )", "k": "vm", "u": "https://prx-1559-ant.vmpx.online/hls2/01/03098/74ee2ciwlu65_n/master.m3u8?t=6dIu8Kyf8kJn_axQhAG6nH8-mhJSGmvGShPDKZVTjBg=&s=1797524494&e=43200&v=&srv=box-c-o-l-2&i=0.4&sp=0&asn=36992", "v": "74ee2ciwlu65"},
-  {"n": 3, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة ( 17 ) : عزم الإزدواج & عزم ثنائى القطب", "p": "شرح وحل فكرة ( 2 ) & ( 3 )", "k": "vmpage", "u": "https://vidmoly.biz/embed-cpi7f5hm0bv3.html", "v": "cpi7f5hm0bv3"},
-  {"n": 4, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة ( 17 ) : عزم الإزدواج & عزم ثنائى القطب", "p": "حل كتاب الدكتور", "k": "yt", "u": "https://www.youtube.com/watch?v=_ql6u_nXjl0", "v": "_ql6u_nXjl0"},
-  {"n": 5, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة ( 17 ) : عزم الإزدواج & عزم ثنائى القطب", "p": "حل كتاب الأمتحان", "k": "yt", "u": "https://www.youtube.com/watch?v=yY1e_qyEug8", "v": "yY1e_qyEug8"},
-  {"n": 6, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (18) الجلفانوميتر", "p": "حل بنك الاسئلة الجلفانومتر", "k": "yt", "u": "https://www.youtube.com/watch?v=BCUXoTWE9jk", "v": "BCUXoTWE9jk"},
-  {"n": 7, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (18) الجلفانوميتر", "p": "حل كتاب الامتحان الجلفانومتر", "k": "yt", "u": "https://www.youtube.com/watch?v=GU0wZDnlnAs", "v": "GU0wZDnlnAs"},
-  {"n": 8, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (18) الجلفانوميتر", "p": "شرح الجلفانومتر نظري", "k": "vm", "u": "https://prx-1350-ant-d.vmpx.online/hls2/02/03124/me3y0gofde41_n/master.m3u8?t=J5TPRpi603yJFsWpkX2OgaFiwLeBv4ASXla4LkcLfI4=&s=1797524491&e=43200&v=&srv=box-c-o-l-10&i=0.4&sp=0&asn=36992", "v": "me3y0gofde41"},
-  {"n": 9, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (18) الجلفانوميتر", "p": "باقي افكار الجلفانومتر", "k": "vm", "u": "https://prx-1559-ant.vmpx.online/hls2/02/03124/nqkwl5lugdow_o/master.m3u8?t=E0ycD1YTrmZQEReSbygVGdB2jKrqGxI_UykZ7PNBer0=&s=1797524493&e=43200&v=&srv=box-c-o-l-7&i=0.4&sp=0&asn=36992", "v": "nqkwl5lugdow"},
-  {"n": 10, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (19): الاميتر", "p": "الاميتر ( شرح : التركيب & القوانين & فكرة 1والحل عليها )", "k": "vm", "u": "https://prx-1560-ant-t.vmpx.online/hls2/03/03137/istb1eu2tyhx_n/master.m3u8?t=ZtEqRHeFQvt6u5g-e78CmRsh15jddZqjBKRbbe7VS0I=&s=1797524492&e=43200&v=&srv=box-1639-r1&i=0.4&sp=0&asn=36992", "v": "istb1eu2tyhx"},
-  {"n": 11, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (19): الاميتر", "p": "حل على القواني & شرح وحل فكرة (2 &3 )", "k": "vm", "u": "https://prx-1559-ant.vmpx.online/hls2/03/03137/69y35j5zmcv2_n/master.m3u8?t=gxOtt6rc891eYWmDZFFU19pLWgto6wVfqT4VU08XnE0=&s=1797524495&e=43200&v=&srv=box-1548-d&i=0.4&sp=0&asn=36992", "v": "69y35j5zmcv2"},
-  {"n": 12, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (19): الاميتر", "p": "بنك اسئلة كتاب الدكتور (الاميتر)", "k": "yt", "u": "https://www.youtube.com/watch?v=jK-iGKayFbM", "v": "jK-iGKayFbM"},
-  {"n": 13, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (19): الاميتر", "p": "حل كتاب الامتحان اميتر", "k": "yt", "u": "https://www.youtube.com/watch?v=giFbRJNNfAI", "v": "giFbRJNNfAI"},
-  {"n": 14, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (20): الفولتميتر", "p": "شرح الفولتمتر (تركيب & قوانين)", "k": "vm", "u": "https://prx-1566-ant-r.vmpx.online/hls2/04/03137/r3v4kc4gx8tp_n/master.m3u8?t=oWTjHCZcX8nY-rFPZPEmBlTlYBUUkMwJnCoQygpSrSQ=&s=1797524498&e=43200&v=&srv=box-1639-r1&i=0.4&sp=0&asn=36992", "v": "r3v4kc4gx8tp"},
-  {"n": 15, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (20): الفولتميتر", "p": "تابع باقي افكار الفولتميتر", "k": "vm", "u": "https://prx-1559-ant.vmpx.online/hls2/03/03137/lcqa4svsvo7v_n/master.m3u8?t=HDfsVjWg-S7de2UoIekorm-FbWODNNveoONnG9VN57E=&s=1797524499&e=43200&v=&srv=box-1485-p&i=0.4&sp=0&asn=36992", "v": "lcqa4svsvo7v"},
-  {"n": 16, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (20): الفولتميتر", "p": "حل بنك اسئلة كتاب الدكتور", "k": "yt", "u": "https://www.youtube.com/watch?v=iVaqKllEsTI", "v": "iVaqKllEsTI"},
-  {"n": 17, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (20): الفولتميتر", "p": "حل كتاب الأمتحان ( الفولتميتر )", "k": "yt", "u": "https://www.youtube.com/watch?v=kpfz1YqQknA", "v": "kpfz1YqQknA"},
-  {"n": 18, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (21): الأوميتر", "p": "", "k": "pdf", "u": "https://files.coursatk.online/documents/content/65aad99d730e177cd65ed4684e67f548f12cdec0ea5e.pdf", "v": ""},
+const DATA = [
+  {
+    "id": "physics",
+    "mono": "ف",
+    "name": "الفيزياء",
+    "sub": "د.كيرلس",
+    "items": [
+      {"n": 1, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة ( 17 ) : عزم الإزدواج & عزم ثنائى القطب", "p": "مقدمة مقدار و أتجاه ( عزم الإزدواج )", "k": "vm", "u": "https://prx-1560-ant-t.vmpx.online/hls2/04/03097/0o5kito73t0w_n/master.m3u8?t=AaCZp9to1RzAUZfHzRk7qPK5xp_hkOEDOceKO0VxJeM=&s=1797524492&e=43200&v=&srv=box-c-o-l-1&i=0.4&sp=0&asn=36992", "v": "0o5kito73t0w"},
+      {"n": 2, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة ( 17 ) : عزم الإزدواج & عزم ثنائى القطب", "p": "شرح ( عزم ثنائى القطب )", "k": "vm", "u": "https://prx-1559-ant.vmpx.online/hls2/01/03098/74ee2ciwlu65_n/master.m3u8?t=6dIu8Kyf8kJn_axQhAG6nH8-mhJSGmvGShPDKZVTjBg=&s=1797524494&e=43200&v=&srv=box-c-o-l-2&i=0.4&sp=0&asn=36992", "v": "74ee2ciwlu65"},
+      {"n": 3, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة ( 17 ) : عزم الإزدواج & عزم ثنائى القطب", "p": "شرح وحل فكرة ( 2 ) & ( 3 )", "k": "vmpage", "u": "https://vidmoly.biz/embed-cpi7f5hm0bv3.html", "v": "cpi7f5hm0bv3"},
+      {"n": 4, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة ( 17 ) : عزم الإزدواج & عزم ثنائى القطب", "p": "حل كتاب الدكتور", "k": "yt", "u": "https://www.youtube.com/watch?v=_ql6u_nXjl0", "v": "_ql6u_nXjl0"},
+      {"n": 5, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة ( 17 ) : عزم الإزدواج & عزم ثنائى القطب", "p": "حل كتاب الأمتحان", "k": "yt", "u": "https://www.youtube.com/watch?v=yY1e_qyEug8", "v": "yY1e_qyEug8"},
+      {"n": 6, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (18) الجلفانوميتر", "p": "حل بنك الاسئلة الجلفانومتر", "k": "yt", "u": "https://www.youtube.com/watch?v=BCUXoTWE9jk", "v": "BCUXoTWE9jk"},
+      {"n": 7, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (18) الجلفانوميتر", "p": "حل كتاب الامتحان الجلفانومتر", "k": "yt", "u": "https://www.youtube.com/watch?v=GU0wZDnlnAs", "v": "GU0wZDnlnAs"},
+      {"n": 8, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (18) الجلفانوميتر", "p": "شرح الجلفانومتر نظري", "k": "vm", "u": "https://prx-1350-ant-d.vmpx.online/hls2/02/03124/me3y0gofde41_n/master.m3u8?t=J5TPRpi603yJFsWpkX2OgaFiwLeBv4ASXla4LkcLfI4=&s=1797524491&e=43200&v=&srv=box-c-o-l-10&i=0.4&sp=0&asn=36992", "v": "me3y0gofde41"},
+      {"n": 9, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (18) الجلفانوميتر", "p": "باقي افكار الجلفانومتر", "k": "vm", "u": "https://prx-1559-ant.vmpx.online/hls2/02/03124/nqkwl5lugdow_o/master.m3u8?t=E0ycD1YTrmZQEReSbygVGdB2jKrqGxI_UykZ7PNBer0=&s=1797524493&e=43200&v=&srv=box-c-o-l-7&i=0.4&sp=0&asn=36992", "v": "nqkwl5lugdow"},
+      {"n": 10, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (19): الاميتر", "p": "الاميتر ( شرح : التركيب & القوانين & فكرة 1والحل عليها )", "k": "vm", "u": "https://prx-1560-ant-t.vmpx.online/hls2/03/03137/istb1eu2tyhx_n/master.m3u8?t=ZtEqRHeFQvt6u5g-e78CmRsh15jddZqjBKRbbe7VS0I=&s=1797524492&e=43200&v=&srv=box-1639-r1&i=0.4&sp=0&asn=36992", "v": "istb1eu2tyhx"},
+      {"n": 11, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (19): الاميتر", "p": "حل على القواني & شرح وحل فكرة (2 &3 )", "k": "vm", "u": "https://prx-1559-ant.vmpx.online/hls2/03/03137/69y35j5zmcv2_n/master.m3u8?t=gxOtt6rc891eYWmDZFFU19pLWgto6wVfqT4VU08XnE0=&s=1797524495&e=43200&v=&srv=box-1548-d&i=0.4&sp=0&asn=36992", "v": "69y35j5zmcv2"},
+      {"n": 12, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (19): الاميتر", "p": "بنك اسئلة كتاب الدكتور (الاميتر)", "k": "yt", "u": "https://www.youtube.com/watch?v=jK-iGKayFbM", "v": "jK-iGKayFbM"},
+      {"n": 13, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (19): الاميتر", "p": "حل كتاب الامتحان اميتر", "k": "yt", "u": "https://www.youtube.com/watch?v=giFbRJNNfAI", "v": "giFbRJNNfAI"},
+      {"n": 14, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (20): الفولتميتر", "p": "شرح الفولتمتر (تركيب & قوانين)", "k": "vm", "u": "https://prx-1566-ant-r.vmpx.online/hls2/04/03137/r3v4kc4gx8tp_n/master.m3u8?t=oWTjHCZcX8nY-rFPZPEmBlTlYBUUkMwJnCoQygpSrSQ=&s=1797524498&e=43200&v=&srv=box-1639-r1&i=0.4&sp=0&asn=36992", "v": "r3v4kc4gx8tp"},
+      {"n": 15, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (20): الفولتميتر", "p": "تابع باقي افكار الفولتميتر", "k": "vm", "u": "https://prx-1559-ant.vmpx.online/hls2/03/03137/lcqa4svsvo7v_n/master.m3u8?t=HDfsVjWg-S7de2UoIekorm-FbWODNNveoONnG9VN57E=&s=1797524499&e=43200&v=&srv=box-1485-p&i=0.4&sp=0&asn=36992", "v": "lcqa4svsvo7v"},
+      {"n": 16, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (20): الفولتميتر", "p": "حل بنك اسئلة كتاب الدكتور", "k": "yt", "u": "https://www.youtube.com/watch?v=iVaqKllEsTI", "v": "iVaqKllEsTI"},
+      {"n": 17, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (20): الفولتميتر", "p": "حل كتاب الأمتحان ( الفولتميتر )", "k": "yt", "u": "https://www.youtube.com/watch?v=kpfz1YqQknA", "v": "kpfz1YqQknA"},
+      {"n": 18, "s": "فيزياء", "t": "د.كيرلس", "c": "الشهر الرابع", "l": "المحاضرة (21): الأوميتر", "p": "", "k": "pdf", "u": "https://files.coursatk.online/documents/content/65aad99d730e177cd65ed4684e67f548f12cdec0ea5e.pdf", "v": ""},
+    ]
+  },
+  {
+    "id": "arabic",
+    "mono": "ع",
+    "name": "العربي",
+    "sub": "أ.محمد صلاح",
+    "items": [
+      {"n": 1, "s": "اللغة العربية", "t": "أ.محمد صلاح", "c": "مراجعة 4X1", "l": "مهمة الأسبوع الأول", "p": "مقدمة الـأسبوع الـأول| مراجعة أربعة واحد | محمد صلاح 3ث", "k": "vm", "u": "https://prx-1350-ant-d.vmpx.online/hls2/03/03147/zfieq656n78i_n/master.m3u8?t=tgtccqxwdtYGFKiD-BPEHIT-8P211VyIeFmtCng-Yac=&s=1797517539&e=43200&v=&srv=box-1441-q10&i=0.4&sp=0&asn=36992", "v": "zfieq656n78i"},
+      {"n": 2, "s": "اللغة العربية", "t": "أ.محمد صلاح", "c": "مراجعة 4X1", "l": "مهمة الأسبوع الأول", "p": "مراجعة أربعة واحد | النحو: الوحدة الثالثة | محمد صلاح 3ث", "k": "vm", "u": "https://prx-1317-ant.vmptp.online/hls2/02/03147/n5cm4jh9y8ee_n/master.m3u8?t=YhitXV_bRaQnlOjRUduKgbmPoWY2fHXogDEsJVURqeA=&s=1797517542&e=43200&v=&srv=box-1535-p&i=0.4&sp=0&asn=36992", "v": "n5cm4jh9y8ee"},
+      {"n": 3, "s": "اللغة العربية", "t": "أ.محمد صلاح", "c": "مراجعة 4X1", "l": "مهمة الأسبوع الأول", "p": "مراجعة أربعة واحد | الأدب: المدرسة الكلاسيكية | محمد صلاح 3ث", "k": "vm", "u": "https://prx-1331-ant-q.vmpx.online/hls2/04/03147/appx1b9qeawi_n/master.m3u8?t=Cjl3g5mb-hPgxzBiIvMnUhjzXuD3G59AEq7K9C27qgg=&s=1797517544&e=43200&v=&srv=box-1409-t10&i=0.4&sp=0&asn=36992", "v": "appx1b9qeawi"},
+      {"n": 4, "s": "اللغة العربية", "t": "أ.محمد صلاح", "c": "مراجعة 4X1", "l": "مهمة الأسبوع الأول", "p": "الأدب | المدرسة الكلاسيكية (بشكل مختلف) | مراجعة 4.1 – اليوم الأول | محمد صلاح 3ث", "k": "vm", "u": "https://prx-1331-ant-q.vmpx.online/hls2/04/03147/9ibmvg5s6g8l_n/master.m3u8?t=gqhLfN7MjFrdP9VnfA5GfJyuQjZJdQAPc5WJUhbUVW8=&s=1797517547&e=43200&v=&srv=box-1659-u&i=0.4&sp=0&asn=36992", "v": "9ibmvg5s6g8l"},
+      {"n": 5, "s": "اللغة العربية", "t": "أ.محمد صلاح", "c": "مراجعة 4X1", "l": "مهمة الأسبوع الأول", "p": "مراجعة أربعة واحد | البلاغة: التشبيه والاستعارة | محمد صلاح 3ث", "k": "vm", "u": "https://prx-1331-ant-q.vmpx.online/hls2/03/03147/s8t3slyz4l8t_n/master.m3u8?t=O63O_lgMMvWWJndYKhsE7bqSIBv8auuKKqLU8u6zvqU=&s=1797517550&e=43200&v=&srv=box-1396-t10&i=0.4&sp=0&asn=36992", "v": "s8t3slyz4l8t"},
+      {"n": 6, "s": "اللغة العربية", "t": "أ.محمد صلاح", "c": "مراجعة 4X1", "l": "مهمة الأسبوع الأول", "p": "مراجعة أربعة واحد | التعبير: أنماط التفصيلات | محمد صلاح 3ث", "k": "vm", "u": "https://prx-1331-ant-q.vmpx.online/hls2/03/03147/0fnrhaf3znzy_n/master.m3u8?t=6TzV589L_lReYnfXeNSM5nxzFNjXtbgORQR3OZOTiBc=&s=1797517552&e=43200&v=&srv=box-1481-u10&i=0.4&sp=0&asn=36992", "v": "0fnrhaf3znzy"},
+      {"n": 7, "s": "اللغة العربية", "t": "أ.محمد صلاح", "c": "مراجعة 4X1", "l": "مهمة الأسبوع الأول", "p": "تدريبات النحو مراجعة أربعة واحد - الـأسبوع الـأول - محمد صلاح 3ث", "k": "vm", "u": "https://prx-1350-ant-d.vmpx.online/hls2/02/03147/fvngsike2ean_n/master.m3u8?t=uwwiy_LmKPGquUqjlkn-JxlSdT8ilo1IEx0UfCRC7FU=&s=1797517554&e=43200&v=&srv=box-1489-u10&i=0.4&sp=0&asn=36992", "v": "fvngsike2ean"},
+      {"n": 8, "s": "اللغة العربية", "t": "أ.محمد صلاح", "c": "مراجعة 4X1", "l": "مهمة الأسبوع الأول", "p": "تدريبات الأدب مراجعة أربعة واحد - الـأسبوع الـأول - محمد صلاح 3ث", "k": "vm", "u": "https://prx-1331-ant-q.vmpx.online/hls2/02/03147/bd5tmvr1j54f_n/master.m3u8?t=afV2Lt5_LyWN4xNBogp4iXhJjNj6hPsl6FL8e4OvJfw=&s=1797517557&e=43200&v=&srv=box-1417-e10&i=0.4&sp=0&asn=36992", "v": "bd5tmvr1j54f"},
+      {"n": 9, "s": "اللغة العربية", "t": "أ.محمد صلاح", "c": "مراجعة 4X1", "l": "مهمة الأسبوع الأول", "p": "تدريبات (النصوص,البلاغة,القراءة ,التعبير )مراجعة أربعة واحد - الـأسبوع الـأول - محمد صلاح 3ث", "k": "vm", "u": "https://prx-1350-ant-d.vmpx.online/hls2/03/03147/5ayf6pfbojvn_n/master.m3u8?t=LyXH6X580nOs6q_IbIzAdr39q9W3SxoP79nnrve4Ej4=&s=1797517558&e=43200&v=&srv=box-1409-t10&i=0.4&sp=0&asn=36992", "v": "5ayf6pfbojvn"},
+    ]
+  },
 ];
 /* ======================= نهاية البيانات ======================= */
 </script>
@@ -291,18 +342,22 @@ const ICONS={
   play:'<path class="f" d="M8 5.2v13.6L19 12z"/>',
   copy:'<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5V4.5A1.5 1.5 0 0 0 13.5 3H5.5A1.5 1.5 0 0 0 4 4.5v8A1.5 1.5 0 0 0 5.5 14h1"/>',
   check:'<path d="M20 6.5 9.5 17 4.5 12"/>',
-  caret:'<path d="m9 6 6 6-6 6"/>'
+  caret:'<path d="m9 6 6 6-6 6"/>',
+  arrow:'<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>'
 };
 function icon(n,cls){
   const p=ICONS[n]||ICONS.file;
   return '<svg class="ic '+(cls||"")+'" viewBox="0 0 24 24">'+p+"</svg>";
 }
 const KIND_ORDER=["vm","yt","vmpage","pdf","gd"];
-const treeEl=document.getElementById("tree"),chipsEl=document.getElementById("chips"),
+
+const homeEl=document.getElementById("home"),secEl=document.getElementById("section"),
+      treeEl=document.getElementById("tree"),chipsEl=document.getElementById("chips"),
       qEl=document.getElementById("q"),sbox=document.getElementById("sbox"),
-      resEl=document.getElementById("resline"),
-      emptyEl=document.getElementById("empty"),expandEl=document.getElementById("expand");
-let q="",kf="all",allOpen=true;
+      resEl=document.getElementById("resline"),emptyEl=document.getElementById("empty"),
+      expandEl=document.getElementById("expand"),pickerEl=document.getElementById("picker");
+
+let sec=null,cur=[],q="",kf="all",allOpen=true;
 
 /* ---------- أدوات ---------- */
 function norm(s){
@@ -316,28 +371,57 @@ function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"
 function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),1800);}
 function plur(n,s1,s2,s3){return n===2?s2:(n>=3&&n<=10?s3:s1);}
 function kindOf(it){return KIN[it.k]||{n:"لينك",ic:"file",c:"b-other"};}
-function pathOf(it){return [it.s,it.t,it.c,it.l,it.p].filter(Boolean).join(" › ");}
+function pathOf(it){return [it.s,it.t,it.c,it.l,partOf(it)].filter(Boolean).join(" › ");}
+/* ينضّف عنوان الجزء من الزيادة اللي جوه الملف الأصلي (اسم المعلم أو اسم الباب) */
+function partOf(it){
+  const raw=String(it.p||"");
+  if(!raw)return "";
+  const segs=raw.split("|").map(function(x){return x.trim();}).filter(Boolean)
+    .filter(function(x){return !/3\s*ث/.test(x)&&x!==it.t&&x!==it.c&&x!==it.l&&!/^مراجعة\s*4/.test(x)&&!/^مراجعة أربعة واحد$/.test(x);});
+  let out=segs.join(" · ");
+  if(!out){
+    out=raw.replace(/\s*[-–]\s*(محمد صلاح|كيرلس)[^-–]*$/,"").replace(/\s*[-–]\s*$/,"").trim();
+  }
+  return out||raw.trim();
+}
 
 /* ---------- الفلترة ---------- */
 function match(it){
   if(kf!=="all"&&it.k!==kf)return false;
   if(!q)return true;
-  const hay=norm([it.s,it.t,it.c,it.l,it.p,kindOf(it).n].join(" "));
+  const hay=norm([it.s,it.t,it.c,it.l,it.p,partOf(it),kindOf(it).n].join(" "));
   return q.split(" ").every(function(w){return w&&hay.indexOf(w)>=0;});
 }
 
-/* ---------- الرسم ---------- */
+/* ---------- الشاشة الرئيسية ---------- */
+function buildPicker(){
+  let h="";
+  DATA.forEach(function(s){
+    const lessons=new Set(s.items.map(function(x){return x.s+"|"+x.l;})).size;
+    h+='<button class="pick" data-go="'+s.id+'">'+
+       '<span class="pick-ico">'+esc(s.mono||s.name.charAt(0))+"</span>"+
+       '<span class="pick-t"><b>'+esc(s.name)+"</b><small>"+esc(s.sub||"")+" · "+s.items.length+" لينك · "+lessons+" "+plur(lessons,"درس","درسين","دروس")+"</small></span>"+
+       '<span class="pick-go">'+icon("arrow")+"</span></button>";
+  });
+  pickerEl.innerHTML=h;
+  const all=DATA.reduce(function(a,s){return a.concat(s.items);},[]);
+  document.getElementById("h-links").textContent=all.length;
+  document.getElementById("h-lessons").textContent=new Set(all.map(function(x){return x.s+"|"+x.l;})).size;
+  document.getElementById("h-subjects").textContent=DATA.length;
+}
+
+/* ---------- القسم ---------- */
 function renderChips(){
-  const c={};LINKS.forEach(function(it){c[it.k]=(c[it.k]||0)+1;});
-  let h='<button class="chip'+(kf==="all"?" on":"")+'" data-f="all">الكل <i>'+LINKS.length+'</i></button>';
+  const c={};cur.forEach(function(it){c[it.k]=(c[it.k]||0)+1;});
+  let h='<button class="chip'+(kf==="all"?" on":"")+'" data-f="all">الكل <i>'+cur.length+'</i></button>';
   KIND_ORDER.filter(function(k){return c[k];}).forEach(function(k){
     h+='<button class="chip'+(kf===k?" on":"")+'" data-f="'+k+'"><span class="e">'+icon(KIN[k].ic)+'</span>'+KIN[k].n+' <i>'+c[k]+"</i></button>";
   });
   chipsEl.innerHTML=h;
 }
-function render(){
+function renderTree(){
   const vis=[];
-  LINKS.forEach(function(it,i){if(match(it))vis.push({it:it,i:i});});
+  cur.forEach(function(it,i){if(match(it))vis.push({it:it,i:i});});
 
   const subj={},order=[];
   vis.forEach(function(o){
@@ -364,7 +448,7 @@ function render(){
       T.order.forEach(function(ck){
         const C=T.chapters[ck];
         html+='<details class="chapter" open><summary><span class="caret">'+icon("caret")+'</span><span class="ch-name">'+esc(ck)+
-          '</span><span class="ch-count">'+C.order.length+' دروس</span></summary><div class="ch-body">';
+          '</span><span class="ch-count">'+C.order.length+' '+plur(C.order.length,"درس","درسين","دروس")+'</span></summary><div class="ch-body">';
         C.order.forEach(function(lk,li){
           const L=C.lessons[lk];
           const isOpen=allOpen||q||kf!=="all";
@@ -374,10 +458,10 @@ function render(){
           L.items.forEach(function(o){
             const k=kindOf(o.it);
             html+='<div class="row" data-play="'+o.i+'"><span class="r-idx">'+(o.i+1)+'</span>'+
-              '<span class="r-main"><span class="r-ttl">'+esc(o.it.p||o.it.l)+'</span>'+
+              '<span class="r-main"><span class="r-ttl">'+esc(partOf(o.it)||o.it.l)+'</span>'+
               '<span class="r-badge '+k.c+'">'+icon(k.ic)+" "+k.n+'</span></span>'+
               '<span class="r-acts"><button class="ico-btn play" data-play="'+o.i+'" aria-label="شاهد">'+icon("play")+"</button>"+
-              '<button class="ico-btn copy" data-copy="'+o.i+'" aria-label="نسخ">'+icon("copy")+'</button></span></div>';
+              '<button class="ico-btn copy" data-copy="'+o.i+'" aria-label="نسخ">'+icon("copy")+"</button></span></div>";
           });
           html+="</div></div>";
         });
@@ -390,7 +474,7 @@ function render(){
 
   treeEl.innerHTML=html;
   const lessons=new Set(vis.map(function(o){return o.it.s+"|"+o.it.l;}));
-  resEl.innerHTML="<b>"+vis.length+"</b> "+plur(vis.length,"لينك","لينكين","لينكات")+" في "+lessons.size+" "+plur(lessons.size,"درس","درسين","دروس")+(vis.length===LINKS.length?"":" من "+LINKS.length);
+  resEl.innerHTML="<b>"+vis.length+"</b> "+plur(vis.length,"لينك","لينكين","لينكات")+" في "+lessons.size+" "+plur(lessons.size,"درس","درسين","دروس")+(vis.length===cur.length?"":" من "+cur.length);
   emptyEl.style.display=vis.length?"none":"block";
   document.getElementById("expand-l").textContent=allOpen?"قفل الكل":"فتح الكل";
 }
@@ -422,20 +506,25 @@ function copyText(t){
 qEl.addEventListener("input",function(){
   q=norm(qEl.value);
   sbox.classList.toggle("has",!!qEl.value);
-  render();
+  renderTree();
 });
 document.getElementById("qclr").addEventListener("click",function(){
-  qEl.value="";q="";sbox.classList.remove("has");render();qEl.focus();
+  qEl.value="";q="";sbox.classList.remove("has");renderTree();qEl.focus();
 });
 chipsEl.addEventListener("click",function(e){
   const b=e.target.closest(".chip");if(!b)return;
-  kf=b.getAttribute("data-f");renderChips();render();
+  kf=b.getAttribute("data-f");renderChips();renderTree();
 });
-expandEl.addEventListener("click",function(){allOpen=!allOpen;render();});
+expandEl.addEventListener("click",function(){allOpen=!allOpen;renderTree();});
+pickerEl.addEventListener("click",function(e){
+  const b=e.target.closest("[data-go]");if(!b)return;
+  go(b.getAttribute("data-go"));
+});
+document.getElementById("back").addEventListener("click",function(){go("");});
 treeEl.addEventListener("click",function(e){
   const cp=e.target.closest("[data-copy]");
   if(cp){
-    const it=LINKS[+cp.getAttribute("data-copy")];
+    const it=cur[+cp.getAttribute("data-copy")];
     copyText(it.u).then(function(){
       cp.classList.add("done");cp.innerHTML=icon("check");
       toast("اتنسخ اللينك");
@@ -449,21 +538,21 @@ treeEl.addEventListener("click",function(e){
   if(lh){lh.parentElement.classList.toggle("open");}
 });
 document.getElementById("copyAll").addEventListener("click",function(){
-  const v=LINKS.filter(match);
+  const v=cur.filter(match);
   if(!v.length){toast("مفيش لينك ظاهر");return;}
   const out=v.map(function(x){return pathOf(x)+"\n"+x.u;}).join("\n\n");
   copyText(out).then(function(){toast("اتنسخ "+v.length+" لينك بالمسار");});
 });
 document.getElementById("csvAll").addEventListener("click",function(){
-  const v=LINKS.filter(match);
+  const v=cur.filter(match);
   if(!v.length){toast("مفيش لينك ظاهر");return;}
   const qq=function(x){return '"'+String(x==null?"":x).replace(/"/g,'""')+'"';};
   const rows=[["#","المادة","المعلم","الباب","الدرس","الجزء","النوع","اللينك"].map(qq).join(",")];
-  v.forEach(function(x){rows.push([x.n,x.s,x.t,x.c,x.l,x.p,kindOf(x).n,x.u].map(qq).join(","));});
+  v.forEach(function(x){rows.push([x.n,x.s,x.t,x.c,x.l,partOf(x),kindOf(x).n,x.u].map(qq).join(","));});
   const csv="\ufeff"+rows.join("\r\n");
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
-  a.download="links-archive.csv";
+  a.download=(sec?sec.id:"links")+"-links.csv";
   document.body.appendChild(a);a.click();
   setTimeout(function(){a.remove();},2500);
   toast("CSV: "+v.length+" لينك");
@@ -489,7 +578,7 @@ function embedUrl(it){
   return "";
 }
 function openPlayer(i){
-  const it=LINKS[i];if(!it)return;
+  const it=cur[i];if(!it)return;
   PLY.cur=it;
   plyT.textContent=it.l+(it.p?" — "+it.p:"");
   plyS.textContent=[it.s,it.t,it.c].filter(Boolean).join(" · ");
@@ -532,13 +621,34 @@ document.getElementById("ply-copy").addEventListener("click",function(){
   copyText(PLY.cur.u).then(function(){toast("اتنسخ اللينك");});
 });
 
-/* ---------- تشغيل ---------- */
-(function init(){
-  document.getElementById("s-links").textContent=LINKS.length;
-  document.getElementById("s-lessons").textContent=new Set(LINKS.map(function(x){return x.s+"|"+x.l;})).size;
-  document.getElementById("s-kinds").textContent=new Set(LINKS.map(function(x){return x.k;})).size;
-  renderChips();render();
-})();
+/* ---------- التشغيل والتنقّل ---------- */
+function render(){
+  if(!sec){
+    homeEl.classList.remove("hide");secEl.classList.add("hide");
+    buildPicker();
+  }else{
+    homeEl.classList.add("hide");secEl.classList.remove("hide");
+    document.getElementById("sec-name").textContent=sec.name;
+    document.getElementById("sec-sub").textContent=(sec.sub?sec.sub+" · ":"")+cur.length+" لينك · "+
+      new Set(cur.map(function(x){return x.s+"|"+x.l;})).size+" دروس";
+    renderChips();renderTree();
+  }
+}
+function route(id){
+  sec=DATA.filter(function(s){return s.id===id;})[0]||null;
+  cur=sec?sec.items:[];
+  q="";kf="all";allOpen=true;
+  qEl.value="";sbox.classList.remove("has");
+  render();
+  window.scrollTo(0,0);
+}
+function go(id){
+  if(location.hash.replace("#","")===id){route(id);return;}
+  history.pushState(null,"","#"+(id||""));
+  route(id);
+}
+window.addEventListener("popstate",function(){route(location.hash.replace("#",""));});
+route(location.hash.replace("#",""));
 </script>
 </body>
 </html>
