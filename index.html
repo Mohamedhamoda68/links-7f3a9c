@@ -2401,6 +2401,7 @@ document.getElementById("ply-tab").onclick = () => { if (!PLY.it) return; window
 plyEl.addEventListener("click", e => { if (e.target === plyEl) closePlayer(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && plyEl.classList.contains("on")) closePlayer(); });
 function route(hash) {
+  if (plyEl.classList.contains("on")) closePlayer();
   const h = String(hash || "").replace(/^#\/?/, "");
   const m = h.match(/^s\/(.+)$/);
   const key = m ? m[1] : h;
