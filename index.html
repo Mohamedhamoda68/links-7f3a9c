@@ -2162,7 +2162,7 @@ function renderTree() {
         L.items.forEach(o => {
           const k = kindOf(o.it);
           html += '<div class="row" data-i="' + o.i + '"><span class="r-idx">' + (o.it.n || o.i + 1) + "</span>" +
-            '<span class="r-main">' + (titleOf(o.it) === L.name && L.items.length === 1 ? "" : '<span class="r-ttl">' + esc(titleOf(o.it)) + '</span>') + '<span class="badge ' + k.c + '">' + icon(k.ic) + " " + k.n + "</span>" + badges(o.it) + "</span>" +
+            '<span class="r-main"><span class="r-ttl">' + esc(titleOf(o.it)) + '</span><span class="badge ' + k.c + '">' + icon(k.ic) + " " + k.n + "</span>" + badges(o.it) + "</span>" +
             '<span class="r-acts"><button class="ico-btn play" data-play="' + o.i + '" aria-label="شاهد">' + icon("play") + "</button>" +
             '<button class="ico-btn copy" data-copy="' + o.i + '" aria-label="نسخ اللينك">' + icon("copy") + "</button></span></div>";
         });
