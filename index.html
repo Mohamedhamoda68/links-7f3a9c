@@ -957,7 +957,7 @@ function filesHTML(c) {
 }
 function renderCourse(c) {
   st.course = c; st.q = ''; st.kf = 'all';
-  if (!unlocked(c.id)) { app.innerHTML = lockedPage(c); window.scrollTo(0, 0); return; }
+  if (!unlocked(c.id)) { app.innerHTML = lockedPage(c); app.querySelectorAll('[data-coupon]').forEach(b => b.onclick = couponModal); window.scrollTo(0, 0); return; }
   const m = c.meta;
   const cover = m.cover
     ? '<div class="tcover" style="background-image:url(' + m.cover + ');background-size:cover;background-position:center">' +
