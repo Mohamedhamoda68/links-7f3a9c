@@ -1442,7 +1442,7 @@ function redeem(name, code) {
   used.push(c.code); store.set(UK, used);
   store.set(NK, nm);
   applyName();
-  return { ok: true, msg: 'اتفتح الكورس 🎉 أهلاً يا ' + nm };
+  return { ok: true, msg: 'اتفتح الكورس 🎉 أهلاً يا ' + nm, cid: c.cid };
 }
 function couponModal() {
   const el = document.getElementById('couponBox');
@@ -1456,7 +1456,7 @@ function couponSubmit() {
   const r = redeem(n, v);
   const m = document.getElementById('couponMsg');
   m.textContent = r.msg; m.className = 'cp-msg ' + (r.ok ? 'ok' : 'bad');
-  if (r.ok) setTimeout(() => { document.getElementById('couponBox').classList.remove('on'); route(); }, 700);
+  if (r.ok) setTimeout(() => { document.getElementById('couponBox').classList.remove('on'); if (r.cid) go('#/c/' + r.cid); else route(); }, 700);
 }
 function lockCard(c) {
   return '<article class="ccard locked">' +
