@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e2340">
+<title>بنك أسئلة الفيزياء — عيّنة ٣ كروت</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e2340'/%3E%3Ctext x='32' y='45' font-size='32' font-family='Tahoma' text-anchor='middle' fill='%23e9c46a'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#0e2340; --navy2:#1b3a5c; --gold:#e9c46a; --ink:#12212f; --dim:#5c6f85;
+  --bg:#eef2f8; --card:#fff; --line:#e2e8f2; --soft:#f4f7fc;
+  --ok:#0f7b52; --okbg:#eaf7f1; --warnbg:#fff6e6; --warn:#a8630a;
+  --r:20px; --sh:0 2px 6px rgba(14,35,64,.06), 0 18px 40px -24px rgba(14,35,64,.45);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-size:15px; line-height:1.75;
+  font-family:"Cairo","Tajawal","Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+  padding:0 0 calc(26px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+/* ===== masthead ===== */
+.mast{background:linear-gradient(160deg,#0b1c33 0%,var(--navy) 45%,var(--navy2) 100%);color:#fff;
+  padding:26px 0 30px;border-bottom:4px solid var(--gold);box-shadow:0 14px 34px -22px rgba(14,35,64,.9)}
+.mast .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.2px;
+  background:rgba(233,196,106,.14);color:var(--gold);border:1px solid rgba(233,196,106,.4);
+  padding:4px 12px;border-radius:999px}
+.mast h1{font-size:23px;margin:12px 0 6px;line-height:1.4;font-weight:800}
+.mast p{margin:0;color:#c7d5e6;font-size:13.5px}
+.mast .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.mast .meta span{font-size:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  padding:4px 10px;border-radius:9px;color:#dbe6f3}
+/* ===== card ===== */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  box-shadow:var(--sh);margin:18px 0}
+.card>header{background:linear-gradient(140deg,var(--navy) 0%,#16324f 60%,#1d4166 100%);
+  color:#fff;padding:16px 16px 15px;position:relative}
+.card>header::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;
+  background:linear-gradient(90deg,var(--gold),rgba(233,196,106,.15))}
+.hrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.num{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:15px;
+  background:var(--gold);color:#3a2a05;flex:none}
+.htitle{font-size:16.5px;font-weight:800;line-height:1.45;flex:1;min-width:0}
+.hsrc{font-size:11.5px;color:#a9bdd4;margin-top:9px;display:flex;gap:10px;flex-wrap:wrap}
+.hsrc b{color:#dce8f5;font-weight:600}
+/* ===== blocks ===== */
+.body{padding:14px 16px 18px}
+.blk{border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin-top:11px;background:var(--soft)}
+.blk:first-child{margin-top:0}
+.blk h3{margin:0 0 7px;font-size:12.5px;font-weight:800;color:var(--dim);letter-spacing:.2px;
+  display:flex;align-items:center;gap:7px}
+.blk h3 i{width:6px;height:6px;border-radius:50%;background:var(--navy2);display:inline-block;flex:none}
+.q{background:#f7f9fd;border-color:#dde6f3}
+.q p{margin:0;font-size:15px;font-weight:600;line-height:1.8}
+.choices{margin:9px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.choices li{font-size:13.5px;color:#2b3d52;background:#fff;border:1px solid var(--line);
+  border-radius:10px;padding:6px 10px}
+.choices li b{color:var(--navy2)}
+.given{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.given div{background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 10px;font-size:13px}
+.given div b{display:block;font-size:11px;color:var(--dim);font-weight:700;margin-bottom:2px}
+.given .unit{color:var(--dim);font-size:11.5px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 30px 0 0;margin:0 0 10px;font-size:14px}
+.steps li:last-child{margin-bottom:0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:2px;width:21px;height:21px;border-radius:7px;
+  background:#e8eefb;color:#2a4b78;font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.eq{display:block;direction:ltr;text-align:center;font-family:"Cambria Math",Cambria,Georgia,serif;
+  font-size:15.5px;background:#fff;border:1px dashed #cfdcee;border-radius:10px;padding:8px 10px;margin:8px 0;
+  color:#12325a;letter-spacing:.2px;overflow-x:auto}
+.eq small{font-size:11px;color:var(--dim);letter-spacing:0}
+.ans{background:var(--okbg);border-color:#bfe6d5}
+.ans h3{color:var(--ok)}.ans h3 i{background:var(--ok)}
+.ans p{margin:0;font-size:15px;font-weight:700;color:#0b5f40}
+.tip{background:var(--warnbg);border-color:#f2dcb4}
+.tip h3{color:var(--warn)}.tip h3 i{background:var(--warn)}
+.tip p{margin:0;font-size:13.5px;color:#6b4a13}
+/* diagram */
+.fig{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;margin-top:11px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:11.5px;color:var(--dim);text-align:center;padding-top:4px}
+/* footer */
+.foot{text-align:center;margin:26px 0 4px}
+.foot .line{display:inline-flex;align-items:center;gap:9px;background:var(--navy);color:#fff;
+  padding:10px 20px;border-radius:999px;font-weight:800;font-size:14.5px;box-shadow:0 12px 26px -18px rgba(14,35,64,.9)}
+.foot .credit{margin-top:12px;font-size:11.5px;color:var(--dim)}
+</style>
+</head>
+<body>
+
+<div class="mast">
+  <div class="wrap">
+    <span class="kicker">⚡ بنك أسئلة الفيزياء</span>
+    <h1>أسئلة المستر في الحل — الفصل التالت: الحث الكهرومغناطيسي</h1>
+    <p>من فيديو «حل على الدرس الأول» — Eng Amr Sami · ١٧ ديسمبر ٢٠٢٦ · ٣٠ دقيقة</p>
+    <div class="meta">
+      <span>عيّنة: أول ٣ أسئلة</span>
+      <span>كل سؤال: نص + معطيات + حل خطوة بخطوة + إجابة</span>
+      <span>بالوحدات والرسومات</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ===================== 1 ===================== -->
+  <article class="card">
+    <header>
+      <div class="hrow">
+        <span class="num">١</span>
+        <span class="htitle">مغناطيس بيبعد عن ملف — قاعدة لنز والاتجاه</span>
+      </div>
+      <div class="hsrc">
+        <span>الفصل التالت › الدرس الأول</span>
+        <span><b>الدقيقة 0:01</b></span>
+      </div>
+    </header>
+    <div class="body">
+
+      <div class="blk q">
+        <h3><i></i>نص السؤال</h3>
+        <p>في الشكل المقابل، عندما يتحرك المغناطيس في الاتجاه الموضح (مبتعدًا عن الملف)، فأي العبارات التالية صحيحة؟</p>
+        <ul class="choices">
+          <li><b>(أ)</b> الطرف y من الملف قطب شمالي</li>
+          <li><b>(ب)</b> الطرف x من الملف قطب شمالي</li>
+          <li><b>(ج)</b> النقطة z جهدها أقل من جهد الطرف الآخر</li>
+        </ul>
+      </div>
+
+      <figure class="fig">
+        <svg viewBox="0 0 340 170" role="img" aria-label="مغناطيس يبتعد عن ملف موصل بأقطاب x و y ونقطة z">
+          <defs>
+            <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+              <path d="M0,0 L9,4.5 L0,9 z" fill="#c0392b"/>
+            </marker>
+          </defs>
+          <!-- coil -->
+          <g stroke="#1b3a5c" stroke-width="3" fill="none">
+            <ellipse cx="80" cy="85" rx="14" ry="34"/>
+            <ellipse cx="95" cy="85" rx="14" ry="34"/>
+            <ellipse cx="110" cy="85" rx="14" ry="34"/>
+          </g>
+          <!-- leads -->
+          <path d="M80 51 L80 24 L36 24" stroke="#1b3a5c" stroke-width="3" fill="none"/>
+          <path d="M110 119 L110 146 L36 146" stroke="#1b3a5c" stroke-width="3" fill="none"/>
+          <!-- resistor z -->
+          <rect x="20" y="76" width="16" height="18" rx="3" fill="#e9c46a" stroke="#8a6a12" stroke-width="2"/>
+          <path d="M28 24 L28 146" stroke="#1b3a5c" stroke-width="3" fill="none" stroke-dasharray="0"/>
+          <text x="14" y="70" font-size="12" fill="#12212f" font-family="Tahoma">x</text>
+          <text x="14" y="160" font-size="12" fill="#12212f" font-family="Tahoma">y</text>
+          <text x="44" y="70" font-size="12" fill="#8a6a12" font-family="Tahoma">z</text>
+          <!-- magnet -->
+          <rect x="205" y="63" width="42" height="44" rx="5" fill="#2e86c1" stroke="#1b4f72" stroke-width="2"/>
+          <rect x="247" y="63" width="42" height="44" rx="5" fill="#c0392b" stroke="#7b241c" stroke-width="2"/>
+          <text x="219" y="92" font-size="15" fill="#fff" font-family="Tahoma" font-weight="bold">N</text>
+          <text x="262" y="92" font-size="15" fill="#fff" font-family="Tahoma" font-weight="bold">S</text>
+          <!-- motion arrow -->
+          <path d="M255 128 L315 128" stroke="#c0392b" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+          <text x="240" y="150" font-size="12" fill="#c0392b" font-family="Tahoma">اتجاه الحركة (بيبعُد)</text>
+        </svg>
+        <figcaption>المغناطيس بيبعُد عن الملف — الفيض بيقل</figcaption>
+      </figure>
+
+      <div class="blk">
+        <h3><i></i>المعطيات</h3>
+        <div class="given">
+          <div><b>حركة المغناطيس</b>بعيدًا عن الملف<span class="unit"> (زيادة في المسافة)</span></div>
+          <div><b>قطب المغناطيس المواجه</b>جنوبي (S)</div>
+          <div><b>الفيض المغناطيسي</b>بيقل</div>
+        </div>
+      </div>
+
+      <div class="blk">
+        <h3><i></i>الحل خطوة بخطوة</h3>
+        <ol class="steps">
+          <li>المغناطيس بيبعُد ⇒ الفيض اللي بيعدّي في الملف <b>بيقل</b>.</li>
+          <li>قاعدة لنز: التيار المستحث بيعارض التغير ⇒ الملف بيحاول <b>يجذب</b> المغناطيس تاني.</li>
+          <li>عشان تنشأ قوة تجاذب، لازم الوجه المواجه للمغناطيس يكون <b>عكس قطبه</b> ⇒ الوجه اللي في ناحية المغناطيس <b>شمالي</b>.</li>
+          <li>الطرف اللي في الناحية دي هو <b>x</b> ⇒ <b>x قطب شمالي</b>، والطرف <b>y جنوبي</b>.</li>
+          <li>من قاعدة اليد اليمنى على اللفات، نحدد اتجاه التيار المستحث في السلك، ومنه اتجاهه في الدايرة الخارجية.</li>
+          <li>التيار في المقاومة بيمشي من الجهد الكبير للجهد الصغير ⇒ الطرف اللي التيار بيخرج منه للدايرة الخارجية هو الموجب ⇒ <b>جهد z أكبر (موجب)</b>.</li>
+        </ol>
+      </div>
+
+      <div class="blk ans">
+        <h3><i></i>الإجابة</h3>
+        <p>الطرف x قطب شمالي، وجهد النقطة z موجب (أكبر من جهد الطرف الآخر).</p>
+      </div>
+
+      <div class="blk tip">
+        <h3><i></i>الزتونة</h3>
+        <p>لو المغناطيس بيبعُد: الملف يجذب. لو بيقرب: الملف يطرد. الوجه المواجه دايمًا <b>عكس قطب المغناطيس</b> في حالة البُعد، و<b>نفس قطبه</b> في حالة القرب.</p>
+      </div>
+
+    </div>
+  </article>
+
+  <!-- ===================== 2 ===================== -->
+  <article class="card">
+    <header>
+      <div class="hrow">
+        <span class="num">٢</span>
+        <span class="htitle">حلقة معدنية جنب سلك — اتجاه الحركة اللي يدّي تيار مستحث</span>
+      </div>
+      <div class="hsrc">
+        <span>الفصل التالت › الدرس الأول</span>
+        <span><b>الدقيقة 2:11</b></span>
+      </div>
+    </header>
+    <div class="body">
+
+      <div class="blk q">
+        <h3><i></i>نص السؤال</h3>
+        <p>سلك مستقيم طويل يمر به تيار كهربي، وفي نفس مستواه حلقة معدنية كما بالشكل. عند تحريك الحلقة بحيث يتولد فيها تيار مستحث <b>عكس اتجاه عقارب الساعة</b>، تكون الحلقة متحركة في اتجاه…</p>
+        <ul class="choices">
+          <li><b>(أ)</b> بعيدًا عن السلك (البعد العمودي يزيد)</li>
+          <li><b>(ب)</b> نحو السلك (البعد العمودي يقل)</li>
+        </ul>
+      </div>
+
+      <figure class="fig">
+        <svg viewBox="0 0 340 180" role="img" aria-label="سلك مستقيم به تيار وحلقة معدنية بجواره">
+          <defs>
+            <marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+              <path d="M0,0 L9,4.5 L0,9 z" fill="#c0392b"/>
+            </marker>
+            <marker id="ar3" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+              <path d="M0,0 L9,4.5 L0,9 z" fill="#1b3a5c"/>
+            </marker>
+          </defs>
+          <!-- straight wire -->
+          <path d="M70 16 L70 164" stroke="#1b3a5c" stroke-width="3.5" fill="none"/>
+          <path d="M70 60 L70 24" stroke="#c0392b" stroke-width="3.5" fill="none" marker-end="url(#ar2)"/>
+          <text x="44" y="30" font-size="12" fill="#1b3a5c" font-family="Tahoma">I</text>
+          <!-- field into page near wire -->
+          <g stroke="#2e86c1" stroke-width="1.6" fill="none">
+            <circle cx="108" cy="70" r="5"/><path d="M105 70 l6 0 M108 67 l0 6"/>
+            <circle cx="108" cy="112" r="5"/><path d="M105 112 l6 0 M108 109 l0 6"/>
+            <circle cx="140" cy="90" r="5"/><path d="M137 90 l6 0 M140 87 l0 6"/>
+          </g>
+          <!-- ring -->
+          <circle cx="232" cy="90" r="46" fill="none" stroke="#8a6a12" stroke-width="3.5"/>
+          <path d="M232 44 a46 46 0 0 1 0 92" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar2)"/>
+          <text x="196" y="150" font-size="11.5" fill="#8a6a12" font-family="Tahoma">حلقة معدنية</text>
+          <!-- motion -->
+          <path d="M300 90 L246 90" stroke="#0f7b52" stroke-width="3" fill="none" marker-end="url(#ar3)"/>
+          <text x="252" y="76" font-size="11.5" fill="#0f7b52" font-family="Tahoma">اتجاه الحركة؟</text>
+        </svg>
+        <figcaption>الحلقة عكس عقارب الساعة ⇒ مجالها خارج الصفحة، ومجال السلك عندها داخل الصفحة</figcaption>
+      </figure>
+
+      <div class="blk">
+        <h3><i></i>الحل خطوة بخطوة</h3>
+        <ol class="steps">
+          <li>مجال السلك المستقيم عند موضع الحلقة: بقاعدة اليد اليمنى (الإبهام مع التيار) ⇒ المجال <b>داخل</b> الصفحة.</li>
+          <li>اتجاه التيار المستحث عكس عقارب الساعة ⇒ مجال الحلقة المتولد <b>خارج</b> الصفحة (عكس المجال الأصلي).</li>
+          <li>قاعدة لنز: المجال المستحث بيعارض <b>زيادة</b> الفيض ⇒ يعني الفيض الأصلي (الداخل) كان <b>بيزيد</b>.</li>
+          <li>الفيض = B × A، ومجال السلك <span dir="ltr">B = μI / (2πd)</span> ⇒ المجال يزيد لما المسافة <b>d تقل</b>.</li>
+          <li>يبقى الحلقة لازم تقرب من السلك.</li>
+        </ol>
+        <span class="eq">B = μ₀ I / (2π d) <small>— المجال يزيد لو d قلت</small></span>
+      </div>
+
+      <div class="blk ans">
+        <h3><i></i>الإجابة</h3>
+        <p>نحو السلك (البعد العمودي بين الحلقة والسلك يقل).</p>
+      </div>
+
+      <div class="blk tip">
+        <h3><i></i>الزتونة</h3>
+        <p>حدد الأول اتجاه مجال السلك عند الحلقة، وبعدين اتجاه مجال الحلقة من اتجاه التيار. لو الاتنين <b>متعاكسين</b> ⇒ الفيض بيزيد. لو <b>نفس الاتجاه</b> ⇒ الفيض بيقل.</p>
+      </div>
+
+    </div>
+  </article>
+
+  <!-- ===================== 3 ===================== -->
+  <article class="card">
+    <header>
+      <div class="hrow">
+        <span class="num">٣</span>
+        <span class="htitle">ملف دائري: مضاعفة اللفات ونص المساحة — القوة الدافعة المستحثة</span>
+      </div>
+      <div class="hsrc">
+        <span>الفصل التالت › الدرس الأول</span>
+        <span><b>الدقيقة 5:29</b></span>
+      </div>
+    </header>
+    <div class="body">
+
+      <div class="blk q">
+        <h3><i></i>نص السؤال</h3>
+        <p>يؤثر فيض مغناطيسي تتغير كثافته بمعدل ثابت عموديًا على ملف دائري، فتتولد في الملف قوة دافعة كهربية مستحثة مقدارها <b>E</b>. فإذا زاد عدد لفات الملف للضعف، وقلّت مساحة الملف للنص، وتغيرت كثافة الفيض <b>بنفس المعدل</b>، فإن القوة الدافعة الكهربية المستحثة تصبح…</p>
+        <ul class="choices">
+          <li><b>(أ)</b> 4E</li>
+          <li><b>(ب)</b> 2E</li>
+          <li><b>(ج)</b> E (تظل ثابتة)</li>
+          <li><b>(د)</b> E/2</li>
+        </ul>
+      </div>
+
+      <div class="blk">
+        <h3><i></i>المعطيات</h3>
+        <div class="given">
+          <div><b>عدد اللفات</b>N′ = 2N</div>
+          <div><b>المساحة</b>A′ = A / 2</div>
+          <div><b>معدل تغير الكثافة</b>ΔB/Δt ثابت</div>
+          <div><b>القوة الدافعة الابتدائية</b>E</div>
+        </div>
+      </div>
+
+      <div class="blk">
+        <h3><i></i>الحل خطوة بخطوة</h3>
+        <ol class="steps">
+          <li>قانون فاراداي: القوة الدافعة المستحثة بتعتمد على <b>عدد اللفات × المساحة × معدل تغير الكثافة</b>.</li>
+          <span class="eq">E = N · A · (ΔB / Δt)</span>
+          <li>نعوّض القيم الجديدة: <span dir="ltr">N′ = 2N</span> و <span dir="ltr">A′ = A/2</span>.</li>
+          <span class="eq">E′ = (2N) · (A / 2) · (ΔB / Δt)</span>
+          <li>الـ ٢ والـ ½ بيقصرا مع بعض.</li>
+          <span class="eq">E′ = N · A · (ΔB / Δt) = E</span>
+        </ol>
+      </div>
+
+      <div class="blk ans">
+        <h3><i></i>الإجابة</h3>
+        <p>تظل ثابتة = E (الاختيار ج).</p>
+      </div>
+
+      <div class="blk tip">
+        <h3><i></i>الزتونة</h3>
+        <p>في أسئلة «زاد كذا وقل كذا» متحسبش بالأرقام من الأول: اكتب القانون، وحدد مين طردي ومين عكسي، واضرب معاملات التغيير. لو حاصل الضرب = ١ يبقى المقدار ما اتغيرش.</p>
+      </div>
+
+    </div>
+  </article>
+
+  <div class="foot">
+    <span class="line">نحو التفوق 🎓</span>
+    <div class="credit">إعداد وتنسيق: محمد حموده</div>
+  </div>
+
+</div>
+</body>
+</html>
