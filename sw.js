@@ -1,4 +1,4 @@
-const C = 'abohamoda-v3';
+const C = 'abohamoda-v4';
 const SHELL = ['./', './index.html', './cover.jpg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
