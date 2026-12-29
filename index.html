@@ -1409,7 +1409,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
-const isAdmin = () => store.get(AK, 0) === 1;
+const isAdmin = () => false; /* اتشال الباب الخلفي — الفتح بقى بالسيرفر بس */
 
 /* جهاز ثابت لكل متصفح — بيمنع نفس الكود يفتح على جهاز تاني */
 function deviceId() {
@@ -1610,18 +1610,14 @@ function renderAccount() {
     '<div class="card" style="padding:14px;margin-top:12px">' +
       '<b style="font-size:13px">آخر درس فتحته</b>' +
       (it ? '<div style="margin-top:8px;font-size:12.5px;color:var(--dim)">' + esc(it.l) + ' · ' + esc(it.c) + '</div>' : '<div style="margin-top:8px;font-size:12.5px;color:var(--dim)">لسه مفتحتش حاجة.</div>') +
-      '<button class="btn-o" id="adminBtn" style="margin-top:12px;width:100%;justify-content:center">' + (isAdmin() ? 'إغلاق وضع محمد' : 'فتح كل الكورسات (محمد فقط)') + '</button>' +
     '</div>';
   app.querySelectorAll('[data-act="coupon"]').forEach(a => a.onclick = e => { e.preventDefault(); couponModal(); });
-  const ab = document.getElementById('adminBtn');
-  if (ab) ab.onclick = () => { store.set(AK, isAdmin() ? 0 : 1); toast(isAdmin() ? 'اتقفل وضع محمد' : 'كل الكورسات اتفتحت'); route(); };
   window.scrollTo(0, 0);
 }
 
 /* ---------- تشغيل ---------- */
 initTheme();
 applyName();
-if (/[?&]admin=1/.test(location.search)) { store.set(AK, 1); toast('وضع محمد اتفعّل — كل الكورسات مفتوحة'); }
 document.getElementById('couponX').onclick = () => document.getElementById('couponBox').classList.remove('on');
 document.getElementById('couponGo').onclick = couponSubmit;
 document.getElementById('couponInput').addEventListener('keydown', e => { if (e.key === 'Enter') couponSubmit(); });
